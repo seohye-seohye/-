@@ -7,387 +7,231 @@
   <title>부경대 사회복지학 실무역량 짱</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Pretendard', sans-serif;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Pretendard', sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
+    body{
+      background:#f4f1e8;
+      overflow:hidden;
+      color:#5b553f;
     }
 
-    body {
-      background: #f5f1ea;
-      color: #333;
-      line-height: 1.6;
+    .topbar{
+      width:100%;
+      height:70px;
+      background:#a79b59;
+      position:fixed;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 40px;
+      z-index:999;
     }
 
-    header {
-      min-height: 100vh;
-      background:
-        linear-gradient(rgba(77, 88, 68, 0.45), rgba(77, 88, 68, 0.45)),
-        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop');
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
+    .logo{
+      color:white;
+      font-size:26px;
+      font-weight:bold;
     }
 
-    .hero {
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
-      padding: 60px 50px;
-      border-radius: 30px;
-      width: 90%;
-      max-width: 850px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    .desktop{
+      width:100vw;
+      height:100vh;
+      position:relative;
+      padding-top:70px;
     }
 
-    .hero h1 {
-      font-size: 72px;
-      color: white;
-      line-height: 1.2;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
+    .window{
+      position:absolute;
+      width:420px;
+      background:#fbf9f1;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,0.12);
     }
 
-    .hero p {
-      font-size: 22px;
-      color: #f1f1f1;
-      letter-spacing: 1px;
+    .window-header{
+      background:#c5ba7a;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
     }
 
-    nav {
-      position: sticky;
-      top: 0;
-      background: #ffffffee;
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    .dots{
+      display:flex;
+      gap:8px;
     }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      padding: 18px 10px;
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
     }
 
-    nav li {
-      margin: 0 18px;
+    .red{ background:#ff6b6b; }
+    .yellow{ background:#ffd93d; }
+    .green{ background:#6bcf63; }
+
+    .window-title{
+      margin-left:15px;
+      color:white;
+      font-weight:bold;
     }
 
-    nav a {
-      text-decoration: none;
-      color: #444;
-      font-weight: 600;
-      transition: 0.3s;
-      font-size: 17px;
+    .content{
+      padding:35px;
     }
 
-    nav a:hover {
-      color: #7d8f6c;
+    .content h2{
+      font-size:34px;
+      margin-bottom:18px;
+      color:#756938;
     }
 
-    section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 90px 20px;
+    .big{
+      font-size:55px;
+      margin-bottom:20px;
+      color:#8f8348;
     }
 
-    .section-title {
-      text-align: center;
-      font-size: 42px;
-      margin-bottom: 50px;
-      color: #5d6c54;
+    .content p{
+      color:#777;
+      line-height:1.8;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+    .btn{
+      display:inline-block;
+      margin-top:20px;
+      padding:12px 24px;
+      border-radius:30px;
+      text-decoration:none;
+      border:1px solid #b5aa69;
+      color:#8b7d43;
     }
 
-    .card {
-      background: white;
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-      transition: 0.3s;
+    #weather{
+      top:110px;
+      left:60px;
     }
 
-    .card:hover {
-      transform: translateY(-8px);
+    #issue{
+      top:130px;
+      right:70px;
     }
 
-    .card h3 {
-      margin-bottom: 18px;
-      color: #5f7057;
-      font-size: 24px;
+    #news{
+      bottom:60px;
+      left:140px;
     }
 
-    .weather-card {
-      text-align: center;
-      padding: 50px 20px;
-    }
-
-    .weather-icon {
-      font-size: 70px;
-      margin-bottom: 15px;
-    }
-
-    .temperature {
-      font-size: 64px;
-      font-weight: bold;
-      color: #55644d;
-    }
-
-    .weather-desc {
-      font-size: 24px;
-      margin-top: 10px;
-    }
-
-    .news-list {
-      list-style: none;
-    }
-
-    .news-list li {
-      padding: 16px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .news-list a {
-      text-decoration: none;
-      color: #333;
-      font-size: 17px;
-      transition: 0.3s;
-    }
-
-    .news-list a:hover {
-      color: #7d8f6c;
-    }
-
-    .stat {
-      margin-bottom: 25px;
-    }
-
-    .bar {
-      width: 100%;
-      height: 15px;
-      background: #ddd;
-      border-radius: 20px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .fill {
-      height: 100%;
-      background: #7d8f6c;
-    }
-
-    footer {
-      background: #55644d;
-      color: white;
-      text-align: center;
-      padding: 35px 20px;
-      margin-top: 60px;
-    }
-
-    @media(max-width:768px) {
-      .hero h1 {
-        font-size: 42px;
-      }
-
-      .hero p {
-        font-size: 18px;
-      }
-
-      .section-title {
-        font-size: 32px;
-      }
-
-      nav li {
-        margin: 8px 10px;
-      }
+    #welfare{
+      bottom:40px;
+      right:120px;
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="hero">
-      <h1>부경대 사회복지학<br>실무역량 짱</h1>
-      <p>PKNU SOCIAL WELFARE PRACTICAL SKILLS</p>
+  <div class="topbar">
+    <div class="logo">
+      부경대 사회복지학 실무역량 짱
     </div>
-  </header>
+  </div>
 
-  <nav>
-    <ul>
-      <li><a href="#weather">날씨</a></li>
-      <li><a href="#busan">부산 이슈</a></li>
-      <li><a href="#pknu">부경대 뉴스</a></li>
-      <li><a href="#welfare">사회복지 통계</a></li>
-    </ul>
-  </nav>
+  <div class="desktop">
 
-  <section id="weather">
-    <h2 class="section-title">오늘의 부산 날씨</h2>
+    <div class="window" id="weather">
+      <div class="window-header">
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
 
-    <div class="card weather-card">
-      <div class="weather-icon" id="weatherIcon">☀️</div>
-      <div class="temperature" id="temperature">26°C</div>
-      <div class="weather-desc" id="weatherDesc">맑음</div>
-
-      <p style="margin-top:20px;">
-        부산광역시 기준 날씨 정보 예시 화면입니다.
-      </p>
-    </div>
-  </section>
-
-  <section id="busan">
-    <h2 class="section-title">부산 이슈</h2>
-
-    <div class="grid">
-      <div class="card">
-        <h3>부산 관광 활성화</h3>
-        <p>
-          해운대, 광안리, 감천문화마을 등 부산 대표 관광지 방문객 증가와 함께 지역 경제 활성화가 기대되고 있습니다.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>청년 일자리 정책</h3>
-        <p>
-          부산시는 청년 취업 및 창업 지원 확대를 통해 지역 정착형 일자리 정책을 강화하고 있습니다.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>부산 교통 개선</h3>
-        <p>
-          도시철도 및 대중교통 서비스 개선 사업이 확대되며 시민 편의성이 향상되고 있습니다.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="pknu">
-    <h2 class="section-title">부경대학교 뉴스</h2>
-
-    <div class="card">
-      <ul class="news-list">
-        <li>
-          <a href="https://www.pknu.ac.kr/main" target="_blank">
-            부경대학교 공식 홈페이지 바로가기
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.pknu.ac.kr/main/163" target="_blank">
-            부경대학교 최신 공지사항 확인하기
-          </a>
-        </li>
-
-        <li>
-          <a href="https://www.pknu.ac.kr/main/164" target="_blank">
-            학사 및 대학 소식 보기
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="welfare">
-    <h2 class="section-title">사회복지 관련 통계</h2>
-
-    <div class="grid">
-      <div class="card">
-        <h3>노인 복지 서비스 이용률</h3>
-
-        <div class="stat">
-          2025년 이용률 78%
-
-          <div class="bar">
-            <div class="fill" style="width:78%"></div>
-          </div>
+        <div class="window-title">
+          부산 날씨
         </div>
       </div>
 
-      <div class="card">
-        <h3>청년 정신건강 상담 증가율</h3>
-
-        <div class="stat">
-          전년 대비 42% 증가
-
-          <div class="bar">
-            <div class="fill" style="width:42%"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>장애인 복지 참여율</h3>
-
-        <div class="stat">
-          참여율 63%
-
-          <div class="bar">
-            <div class="fill" style="width:63%"></div>
-          </div>
-        </div>
+      <div class="content">
+        <h2>오늘의 날씨</h2>
+        <div class="big">26°C</div>
+        <p>부산은 맑고 화창한 날씨입니다.</p>
       </div>
     </div>
-  </section>
 
-  <footer>
-    ⓒ 2026 부경대 사회복지학 실무역량 짱
-  </footer>
+    <div class="window" id="issue">
+      <div class="window-header">
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
 
-  <script>
-    const weatherList = [
-      {
-        icon: '☀️',
-        temp: '26°C',
-        desc: '맑음'
-      },
-      {
-        icon: '☁️',
-        temp: '22°C',
-        desc: '흐림'
-      },
-      {
-        icon: '🌧️',
-        temp: '20°C',
-        desc: '비'
-      },
-      {
-        icon: '⛅',
-        temp: '24°C',
-        desc: '구름 조금'
-      }
-    ];
+        <div class="window-title">
+          부산 이슈
+        </div>
+      </div>
 
-    const todayWeather =
-      weatherList[Math.floor(Math.random() * weatherList.length)];
+      <div class="content">
+        <h2>부산 HOT 이슈</h2>
+        <div class="big">📰</div>
+        <p>부산 청년 일자리 정책과 관광 활성화 사업이 확대되고 있습니다.</p>
+      </div>
+    </div>
 
-    document.getElementById('weatherIcon').innerText =
-      todayWeather.icon;
+    <div class="window" id="news">
+      <div class="window-header">
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
 
-    document.getElementById('temperature').innerText =
-      todayWeather.temp;
+        <div class="window-title">
+          부경대 뉴스
+        </div>
+      </div>
 
-    document.getElementById('weatherDesc').innerText =
-      todayWeather.desc;
-  </script>
+      <div class="content">
+        <h2>부경대학교</h2>
+        <div class="big">🎓</div>
+        <p>부경대학교 최신 공지사항과 대학 소식을 확인할 수 있습니다.</p>
+
+        <a href="https://www.pknu.ac.kr/main" class="btn">
+          공식 홈페이지
+        </a>
+      </div>
+    </div>
+
+    <div class="window" id="welfare">
+      <div class="window-header">
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div class="window-title">
+          사회복지 통계
+        </div>
+      </div>
+
+      <div class="content">
+        <h2>사회복지 데이터</h2>
+        <div class="big">78%</div>
+        <p>노인 복지 서비스 이용률이 꾸준히 증가하고 있습니다.</p>
+      </div>
+    </div>
+
+  </div>
 
 </body>
-
 </html>
